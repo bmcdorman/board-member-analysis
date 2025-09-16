@@ -1,0 +1,16 @@
+# LLM API Configuration
+# Choose your preferred provider: "openai", "gemini", "claude"
+
+# OpenAI API Configuration
+# Get your API key from: https://platform.openai.com/api-keys
+OPENAI_API_KEY=your-openai-api-key-here
+
+# Google Gemini API Configuration (RECOMMENDED - Free tier available!)
+# Get your API key from: https://makersuite.google.com/app/apikey
+GEMINI_API_KEY=your-gemini-api-key-here
+
+# Optional: Override default models
+# LLM_PROVIDER=gemini
+# OPENAI_MODEL=gpt-4
+# GEMINI_MODEL=gemini-pro
+# TRANSFORMER_MODEL=all-mpnet-base-v2

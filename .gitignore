@@ -1,0 +1,13 @@
+__pycache__
+board_criteria_results
+results
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+*.webp
+.env

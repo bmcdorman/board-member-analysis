@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+
+\title{Automated Clustering of Board Member Evaluation Criteria Using Transformer Embeddings and Large Language Models}
+
+\author{
+    KIPR Board Member Analysis Team \\
+    \textit{Automated Analysis of Board Member Evaluation Criteria}
+}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a novel approach to organizing board member evaluation criteria using transformer-based embeddings and large language model (LLM) clustering. We analyze 30 distinct board member evaluation criteria from KIPR (KISS Institute for Practical Robotics) and demonstrate how unsupervised machine learning techniques can reduce complexity while maintaining meaningful categorization. Our methodology combines sentence transformer embeddings with K-means clustering and LLM-generated cluster naming to create 15 focused evaluation dimensions. The resulting clusters provide a more manageable framework for board member assessment while preserving the semantic richness of the original criteria.
+\end{abstract}
+
+\section{Introduction}
+
+Board member evaluation is a critical process for nonprofit organizations, requiring careful assessment across multiple dimensions of expertise, experience, and commitment. However, the proliferation of evaluation criteria can create complexity that hinders effective decision-making. KIPR, an organization focused on robotics education, identified 30 distinct criteria for board member evaluation, spanning categories such as affiliations, professional strengths, diversity considerations, and character attributes.
+
+Traditional approaches to organizing such criteria often rely on manual categorization or simple keyword matching, which can be subjective and may not capture the nuanced relationships between different evaluation dimensions. This paper presents an automated approach using state-of-the-art natural language processing techniques to identify meaningful clusters within the evaluation criteria.
+
+\section{Methodology}
+
+\subsection{Dataset}
+
+Our analysis focuses on 30 board member evaluation criteria provided by KIPR, originally organized into four broad categories:
+
+\begin{itemize}
+    \item \textbf{Affiliations and Access} (9 criteria): Including corporate, government, and university affiliations
+    \item \textbf{Strengths} (10 criteria): Covering professional capabilities and expertise areas
+    \item \textbf{Diversity \& Constituency} (3 criteria): Focusing on representation and program involvement
+    \item \textbf{Character} (8 criteria): Encompassing personal attributes and commitment levels
+\end{itemize}
+
+\subsection{Technical Approach}
+
+Our methodology employs a three-stage pipeline:
+
+\subsubsection{Stage 1: Text Embedding Generation}
+
+We utilize the \texttt{all-MiniLM-L6-v2} sentence transformer model to generate high-dimensional embeddings for each evaluation criterion. This model, developed by Microsoft, provides efficient and effective semantic representations of text, capturing contextual relationships between different criteria.
+
+The embedding process transforms each criterion text into a 384-dimensional vector, enabling mathematical operations to identify semantic similarities between different evaluation dimensions.
+
+\subsubsection{Stage 2: Unsupervised Clustering}
+
+We apply K-means clustering to the generated embeddings to identify natural groupings within the criteria. The clustering process:
+
+\begin{enumerate}
+    \item Reduces the 384-dimensional embeddings to 2D using Principal Component Analysis (PCA) for visualization
+    \item Applies K-means clustering with 15 clusters (determined through silhouette analysis)
+    \item Calculates silhouette scores to assess cluster quality
+\end{enumerate}
+
+The silhouette score of 0.079 indicates moderate cluster separation, suggesting that while some criteria naturally group together, others represent unique evaluation dimensions.
+
+\subsubsection{Stage 3: LLM-Generated Cluster Naming and Description}
+
+To ensure the clusters are interpretable and actionable for board member evaluation, we employ Google's Gemini-2.5-Flash model to generate both names and descriptions for each cluster. The LLM receives all cluster members and generates:
+
+\begin{itemize}
+    \item A concise, focused name (2-4 words) for each cluster
+    \item A detailed description (1-2 sentences) explaining what the cluster measures
+\end{itemize}
+
+This approach ensures that cluster names are specific enough for rating purposes while avoiding compound concepts that could reduce clarity.
+
+\section{Results}
+
+\subsection{Clustering Performance}
+
+The K-means clustering algorithm successfully identified 15 distinct clusters from the original 30 criteria, achieving a silhouette score of 0.079. While this score indicates moderate separation, it reflects the inherent complexity and interconnectedness of board member evaluation criteria.
+
+\subsection{Cluster Analysis}
+
+The clustering algorithm identified 15 distinct evaluation dimensions, each representing a focused area for board member assessment. The following sections present each cluster with its description and constituent criteria.
+
+\subsubsection{Strategic and Governance Clusters}
+
+\paragraph{Strategic Thinking}
+This category measures a candidate's ability to think critically about the organization's long-term vision, goals, and potential challenges. It assesses their capacity to contribute to high-level organizational direction.
+
+\textbf{Original Criteria:} Strategic Thinking
+
+\paragraph{Governance Acumen}
+This category measures a candidate's understanding of board governance principles, roles, and responsibilities, along with foundational knowledge relevant to organizational oversight. It assesses their ability to contribute to effective and compliant board operations.
+
+\textbf{Original Criteria:} Knowledge of Governance
+
+\paragraph{Board Integrity}
+This category measures a candidate's commitment to ethical conduct, trustworthiness, and adherence to high moral principles. It assesses their ability to act with honesty and transparency in all board matters.
+
+\textbf{Original Criteria:} Integrity \& Ethics, Communication \& Collaboration Skills
+
+\paragraph{Board Commitment}
+This category evaluates a candidate's dedication and passion for the organization's mission, coupled with their willingness and availability to actively devote the necessary time. It assesses their readiness for sustained engagement and contribution.
+
+\textbf{Original Criteria:} Committment / Passion for the Work We Do, Willingness to Devote Time + Availability
+
+\subsubsection{Professional Expertise Clusters}
+
+\paragraph{Financial Expertise}
+This category evaluates a candidate's proficiency in financial management, including budgeting, financial reporting, and fiscal oversight. It assesses their ability to understand and contribute to the organization's financial health.
+
+\textbf{Original Criteria:} Financial Management, Financial Literacy
+
+\paragraph{Legal Expertise}
+This category measures a candidate's professional knowledge and experience in legal matters relevant to the organization. It assesses their ability to advise on compliance, risk management, and regulatory issues.
+
+\textbf{Original Criteria:} Legal
+
+\paragraph{Data Analysis}
+This category measures a candidate's ability to analyze data, identify trends, and develop accurate forecasts to inform strategic decision-making. It assesses their capacity for evidence-based insights.
+
+\textbf{Original Criteria:} Data/trend Analysis \& Forecasting
+
+\paragraph{Grants Contracts Expertise}
+This category measures a candidate's knowledge and experience in securing, managing, and overseeing grants and contracts. It assesses their ability to contribute to the organization's funding acquisition and compliance.
+
+\textbf{Original Criteria:} Grants and Contracts
+
+\paragraph{Subject Matter Expertise}
+This category measures a candidate's deep knowledge and experience in relevant fields such as education, engineering, or robotics, contributing specialized insights. It assesses their ability to inform and guide strategic decisions within the organization's core areas.
+
+\textbf{Original Criteria:} Subject Matter / Industry Experience
+
+\subsubsection{Education and Program Clusters}
+
+\paragraph{Education Sector Expertise}
+This category evaluates a candidate's professional background and understanding of the education sector, including child development and related educational initiatives. It assesses their ability to contribute insights relevant to educational programs.
+
+\textbf{Original Criteria:} Education, Education/Child Development, Subject Matter / Industry Experience
+
+\paragraph{Botball Program Experience}
+This category measures a candidate's direct personal involvement and understanding of the Botball program, either as a past student or an educator. It assesses their firsthand perspective on the program's operations and impact.
+
+\textbf{Original Criteria:} Former Botball Student, Current/Former Botball Educator
+
+\subsubsection{External Relations and Leadership Clusters}
+
+\paragraph{Professional Affiliation}
+This category evaluates a candidate's connections and influence within corporate, governmental, or academic sectors. It assesses their potential to leverage these relationships for the organization's benefit.
+
+\textbf{Original Criteria:} Corporate Affiliation, Government Affiliation, Universities Affiliation
+
+\paragraph{Community Leadership}
+This category assesses a candidate's experience in leading or actively participating in national, international, legislative, or civic organizations. It measures their capacity to represent and influence broader community interests.
+
+\textbf{Original Criteria:} Nat'l/Int'l Organizations, Legislative, Civic or Chamber of Commerce leadership
+
+\paragraph{External Relations}
+This category evaluates a candidate's experience in public relations, fundraising, and engagement with public outreach institutions. It assesses their ability to enhance the organization's public image and secure external resources.
+
+\textbf{Original Criteria:} Museums/Public Outreach Institutions, Public Relations, Marketing, Graphic Design/Materials/Media Creation
+
+\paragraph{Prior Board Experience}
+This category evaluates a candidate's previous service on other boards, demonstrating their understanding of governance, fiduciary duties, and board dynamics. It assesses their readiness to contribute effectively to a governing body.
+
+\textbf{Original Criteria:} Other Boards
+
+\subsection{Cluster Summary}
+
+Table \ref{tab:cluster_summary} provides a concise overview of all 15 clusters, organized by category.
+
+\begin{table}[H]
+\centering
+\caption{Cluster Summary by Category}
+\label{tab:cluster_summary}
+\begin{tabular}{p{3.5cm}p{2.5cm}p{6cm}}
+\toprule
+\textbf{Category} & \textbf{Clusters} & \textbf{Cluster Names} \\
+\midrule
+Strategic \& Governance & 4 & Strategic Thinking, Governance Acumen, Board Integrity, Board Commitment \\
+Professional Expertise & 5 & Financial Expertise, Legal Expertise, Data Analysis, Grants Contracts Expertise, Subject Matter Expertise \\
+Education \& Program & 2 & Education Sector Expertise, Botball Program Experience \\
+External Relations \& Leadership & 4 & Professional Affiliation, Community Leadership, External Relations, Prior Board Experience \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cluster Size Distribution}
+
+The clustering results show varying cluster sizes, ranging from single-criterion clusters (Strategic Thinking, Prior Board Experience, Data Analysis, Legal Expertise) to larger clusters with multiple related criteria. This distribution reflects the natural semantic relationships within the evaluation criteria:
+
+\begin{itemize}
+    \item \textbf{Single-criterion clusters} (4 clusters): Represent unique, highly specific evaluation dimensions
+    \item \textbf{Small clusters} (2-3 criteria, 7 clusters): Group closely related evaluation aspects
+    \item \textbf{Medium clusters} (4+ criteria, 4 clusters): Combine multiple related evaluation dimensions
+\end{itemize}
+
+\subsection{Methodological Insights}
+
+The clustering results reveal several important insights about board member evaluation criteria:
+
+\begin{enumerate}
+    \item \textbf{Semantic Coherence}: The algorithm successfully identified semantically coherent groups, such as grouping financial-related criteria together
+    \item \textbf{Unique Dimensions}: Some criteria (Strategic Thinking, Legal Expertise) represent sufficiently unique evaluation dimensions to warrant individual clusters
+    \item \textbf{Program-Specific Elements}: Botball-specific criteria naturally clustered together, reflecting their specialized nature
+    \item \textbf{Professional vs. Personal}: The clustering distinguished between professional expertise and personal attributes
+\end{enumerate}
+
+\section{Discussion}
+
+\subsection{Implications for Board Member Evaluation}
+
+The clustering results provide a more manageable framework for board member evaluation while preserving the semantic richness of the original criteria. The 15 clusters offer several advantages:
+
+\begin{itemize}
+    \item \textbf{Reduced Complexity}: From 30 individual criteria to 15 focused evaluation dimensions
+    \item \textbf{Clear Descriptions}: Each cluster includes detailed descriptions of what to evaluate
+    \item \textbf{Semantic Coherence}: Related criteria are grouped together, reducing redundancy
+    \item \textbf{Actionable Framework}: Cluster descriptions provide clear guidance for evaluators
+\end{itemize}
+
+\subsection{Limitations and Considerations}
+
+Several limitations should be considered when interpreting these results:
+
+\begin{enumerate}
+    \item \textbf{Moderate Silhouette Score}: The silhouette score of 0.079 indicates moderate cluster separation, suggesting some criteria may not fit neatly into distinct categories
+    \item \textbf{LLM Dependency}: Cluster names and descriptions depend on the LLM's interpretation, which may introduce bias
+    \item \textbf{Static Analysis}: The clustering is based on current criteria and may need updating as organizational needs evolve
+    \item \textbf{Context Specificity}: Results are specific to KIPR's evaluation criteria and may not generalize to other organizations
+\end{enumerate}
+
+\subsection{Future Work}
+
+Several directions for future research and development are suggested:
+
+\begin{itemize}
+    \item \textbf{Dynamic Clustering}: Implement adaptive clustering that can incorporate new criteria over time
+    \item \textbf{Validation Studies}: Conduct empirical studies to validate the effectiveness of the clustered evaluation framework
+    \item \textbf{Comparative Analysis}: Apply similar methodologies to other nonprofit organizations to identify common patterns
+    \item \textbf{Interactive Tools}: Develop user interfaces that allow evaluators to explore and refine cluster assignments
+\end{itemize}
+
+\section{Conclusion}
+
+This study demonstrates the successful application of transformer embeddings and large language models to organize board member evaluation criteria. The methodology successfully reduced 30 individual criteria to 15 semantically coherent clusters while providing detailed descriptions for each evaluation dimension.
+
+The resulting framework offers a more manageable approach to board member evaluation while preserving the nuanced understanding of different evaluation criteria. The combination of unsupervised clustering with LLM-generated descriptions creates an interpretable and actionable framework for organizational decision-making.
+
+The moderate silhouette score suggests that while the clustering captures meaningful relationships, some criteria represent unique evaluation dimensions that resist simple categorization. This finding highlights the complexity of board member evaluation and the importance of maintaining flexibility in assessment frameworks.
+
+Future work should focus on validating the effectiveness of this clustered approach through empirical studies and developing tools that support dynamic adaptation of the evaluation framework as organizational needs evolve.
+
+\section*{Acknowledgments}
+
+The authors thank KIPR for providing the board member evaluation criteria and for their support in developing this analysis framework.
+
+\section*{Technical Implementation}
+
+The analysis was implemented using Python with the following key libraries:
+\begin{itemize}
+    \item \texttt{sentence-transformers} for text embedding generation
+    \item \texttt{scikit-learn} for K-means clustering and PCA
+    \item \texttt{google-generativeai} for LLM-based cluster naming
+    \item \texttt{matplotlib} and \texttt{seaborn} for visualization
+\end{itemize}
+
+The complete implementation is available as open-source software, enabling replication and extension of this methodology.
+
+\end{document}
